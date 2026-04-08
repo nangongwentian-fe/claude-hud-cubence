@@ -2,7 +2,7 @@ import type { RenderContext } from '../types.js';
 import { isLimitReached } from '../types.js';
 import { getContextPercent, getBufferedPercent, getModelName, getProviderLabel, getTotalTokens } from '../stdin.js';
 import { getOutputSpeed } from '../speed-tracker.js';
-import { coloredBar, critical, git as gitColor, gitBranch as gitBranchColor, label, model as modelColor, project as projectColor, red, getContextColor, getQuotaColor, quotaBar, custom as customColor, RESET } from './colors.js';
+import { coloredBar, critical, git as gitColor, gitBranch as gitBranchColor, label, model as modelColor, project as projectColor, red, green, dim, getContextColor, getQuotaColor, quotaBar, custom as customColor, RESET } from './colors.js';
 import { getAdaptiveBarWidth } from '../utils/terminal.js';
 
 const DEBUG = process.env.DEBUG?.includes('claude-hud') || process.env.DEBUG === '*';
@@ -210,6 +210,19 @@ export function renderSessionLine(ctx: RenderContext): string {
 
   if (ctx.extraLabel) {
     parts.push(label(ctx.extraLabel, colors));
+  }
+
+  // Cubence balance
+  if (display?.showCubenceBalance && ctx.cubenceData) {
+    const data = ctx.cubenceData;
+    const balanceStr = `$${data.balanceDollar.toFixed(2)}`;
+    const latencyStr = data.latencyMs !== null ? dim(` ${data.latencyMs}ms`) : '';
+    if (data.hasSubscription) {
+      const fiveH = `$${data.fiveHourUsedDollar.toFixed(2)}/$${data.fiveHourLimitDollar.toFixed(2)}`;
+      parts.push(`${label('Cubence', colors)} ${green(`5h ${fiveH}`)} ${label(`bal ${balanceStr}`, colors)}${latencyStr}`);
+    } else {
+      parts.push(`${label('Cubence', colors)} ${green(balanceStr)}${latencyStr}`);
+    }
   }
 
   // Custom line (static user-defined text)
