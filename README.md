@@ -60,7 +60,7 @@ Then run the install command below in that session.
 
 **Step 3: Configure the statusline**
 ```
-/claude-hud:setup
+/claude-hud-cubence:setup
 ```
 
 <details>
@@ -70,7 +70,7 @@ Install Node.js LTS first:
 ```powershell
 winget install OpenJS.NodeJS.LTS
 ```
-Then restart your shell and run `/claude-hud:setup` again.
+Then restart your shell and run `/claude-hud-cubence:setup` again.
 
 </details>
 
@@ -80,7 +80,7 @@ Done! Restart Claude Code to load the new statusLine config.
 
 After installing, enable the Cubence display in your HUD config:
 
-Edit `~/.claude/plugins/claude-hud-cubence/config.json`:
+Edit `~/.claude/plugins/claude-hud/config.json`:
 
 ```json
 {
@@ -126,7 +126,7 @@ Context █████░░░░░ 45% │ Cubence $12.34 230ms
 - **Line 1** — Model, provider/auth label when relevant, project path, git branch
 - **Line 2** — Context bar (green → yellow → red), Cubence balance and latency
 
-### Optional lines (enable via `/claude-hud:configure`)
+### Optional lines (enable via `/claude-hud-cubence:configure`)
 ```
 ◐ Edit: auth.ts | ✓ Read ×3 | ✓ Grep ×2        ← Tools activity
 ◐ explore [haiku]: Finding auth code (2m 15s)    ← Agent status
@@ -140,7 +140,7 @@ Context █████░░░░░ 45% │ Cubence $12.34 230ms
 Customize your HUD anytime:
 
 ```
-/claude-hud:configure
+/claude-hud-cubence:configure
 ```
 
 ### Options
